@@ -30,19 +30,13 @@ const app = new App({
     });
 
     app.command('/smile', async ({ command, ack, respond }) => {
+
         await ack();
-        console.log("Command text:", command.text);
 
-        const userId = command.text.match(/<@([A-Z0-9]+)>/)?.[1];
-
-        if (userId) {
-            await respond({
-                text: `<@${userId}> STAY SMILEY!!!! :smile-3d: :smile-3d:`,
-                response_type: "in_channel"
-            });
-        } else {
-            await respond("Usage: `/smile @someone` :smile-3d:");
-        }
+        await respond({
+            text: ":smile-3d: STAY SMILEY!!!!",
+            response_type: "in_channel"
+        });
     });
     await app.start(process.env.PORT || 3000)
 
